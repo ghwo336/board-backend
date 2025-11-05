@@ -1,0 +1,19 @@
+# 환경 변수
+.env
+
+# 의존성
+node_modules/
+
+# 로그
+*.log
+logs/
+
+# 운영체제 관련
+.DS_Store
+Thumbs.db
+
+# IDE 관련
+.vscode/
+.idea/
+*.swp
+*.swo
