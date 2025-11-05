@@ -1,7 +1,34 @@
 require('dotenv').config();
-const {testConnection} = require('./').testConnection;
+const express = require('express');
+const cors = require('cors');
+const {testConnection} = require('./config/database');
 const PORT = process.env.PORT || 3000;
-const app = require('./app');
+
+const app = express();
+
+app.use(
+  cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
+
+// JSON 파싱 미들웨어
+app.use(express.json());
+app.use(express.urlencoded({extended: true}));
+
+// 라우트 연결
+const boardRoutes = require('./routes/boardRoutes');
+app.use('/api/posts', boardRoutes);
+
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: '게시판 API 서버가 정상적으로 실행 중입니다.',
+    version: '1.0.0',
+  });
+});
 
 const startServer = async () => {
   try {

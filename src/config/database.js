@@ -29,7 +29,7 @@ const testConnection = async () => {
       console.log('MongoDB is already connected');
       return true;
     }
-    await connectDB();
+    return await connectDB();
   } catch (error) {
     console.error('Error testing MongoDB connection:', error);
     return false;
